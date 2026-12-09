@@ -3,24 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>out of office</title>
+<title>Is Aron in office? Out of office</title>
 <style>
   html, body { height: 100%; margin: 0; }
   body {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: #fff;
+    gap: 1.5rem;
+    background: #f4f5f7;
     color: #111;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    text-align: center;
+    padding: 1rem;
+    box-sizing: border-box;
   }
-  h1 { font-size: clamp(2.5rem, 10vw, 6rem); font-weight: 600; margin: 0; }
+  .label { font-size: clamp(1.5rem, 5vw, 2.5rem); color: #555; margin: 0; }
+  .label b { color: #111; }
+  .status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    background: #d32f2f;
+    color: #fff;
+    border-radius: 1.5rem;
+    padding: clamp(1.5rem, 6vw, 3.5rem) clamp(2rem, 8vw, 6rem);
+    box-shadow: 0 10px 40px rgba(211, 47, 47, .35);
+  }
+  .dot {
+    width: clamp(1.5rem, 4vw, 3rem);
+    height: clamp(1.5rem, 4vw, 3rem);
+    border-radius: 50%;
+    background: #fff;
+    flex: none;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  h1 { font-size: clamp(2.5rem, 11vw, 8rem); font-weight: 800; margin: 0; line-height: 1; }
+  @keyframes pulse { 50% { opacity: .35; } }
   @media (prefers-color-scheme: dark) {
-    body { background: #111; color: #eee; }
+    body { background: #14151a; color: #eee; }
+    .label { color: #aaa; }
+    .label b { color: #fff; }
   }
 </style>
 </head>
 <body>
-<h1>out of office</h1>
+<p class="label"><b>Aron</b> is:</p>
+<div class="status">
+  <span class="dot"></span>
+  <h1>out of office</h1>
+</div>
 </body>
 </html>
